@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hgicon – Thư viện icon</title>
-<meta name="claude:search" content="Trang thư viện icon font hgicon gồm hai bộ sharp và standard, mỗi bộ chín nghìn icon, danh mục bên trái và lưới icon nhỏ bên phải. Người xem chuyển bộ, tìm theo tên hoặc danh mục, lọc kiểu stroke hay solid, bấm icon để chép tên, class, thẻ i hoặc mã unicode. Giống trang duyệt của các bộ icon font như Font Awesome hay Hugeicons.">
+<meta name="claude:search" content="Trang thư viện icon font hgicon gồm hai bộ sharp và standard, mỗi bộ chín nghìn icon, danh mục bên trái và lưới icon nhỏ bên phải. Người xem chuyển bộ, tìm theo tên hoặc danh mục, lọc kiểu stroke hay solid, bấm icon để chép tên, class, thẻ i, ký tự HTML hoặc mã unicode. Giống trang duyệt của các bộ icon font như Font Awesome hay Hugeicons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hgicon-sharp.css">
@@ -54,7 +54,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
   <div class="opts">
     <div class="seg" id="sty" role="group" aria-label="Kiểu icon"><button data-v="stroke">Stroke</button><button data-v="solid">Solid</button><button data-v="all">Cả hai</button></div>
     <span>Bấm để chép</span>
-    <div class="seg" id="mode" role="group" aria-label="Kiểu sao chép"><button data-v="name">Tên</button><button data-v="class">Class</button><button data-v="html">&lt;i&gt;</button><button data-v="uni">Unicode</button></div>
+    <div class="seg" id="mode" role="group" aria-label="Kiểu sao chép"><button data-v="name">Tên</button><button data-v="class">Class</button><button data-v="html">&lt;i&gt;</button><button data-v="chr">Ký tự</button><button data-v="ent">Ký tự HTML</button><button data-v="uni">Unicode</button></div>
     <div class="seg" id="size" role="group" aria-label="Cỡ icon"><button data-v="16">16</button><button data-v="20">20</button><button data-v="24">24</button></div>
   </div>
 </header>
@@ -114,6 +114,9 @@ details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:1
         2. Đặt icon ở bất cứ đâu. Cỡ theo <code>font-size</code>, màu theo <code>color</code>:
         <pre id="u2">&lt;i class="hgicon-sharp-home-01-stroke"&gt;&lt;/i&gt;
 &lt;i class="hgicon-standard-home-01-solid" style="font-size:32px;color:#2448d8"&gt;&lt;/i&gt;</pre>
+        3. Hoặc dùng ký tự HTML, đặt trong thẻ có lớp <code>hgicon-sharp</code> hay <code>hgicon-standard</code> (đúng bộ chứa icon):
+        <pre id="u3">&lt;span class="hgicon-sharp"&gt;&amp;#xF0000;&lt;/span&gt;</pre>
+        4. Ngoài web (Figma, Word, Illustrator…): cài file <code>fonts/hgicon-sharp.ttf</code> hoặc <code>hgicon-standard.ttf</code> vào máy, chọn kiểu chép <b>Ký tự</b> rồi dán vào ô chữ đang dùng font đó.
       </div>
     </details>
     <div class="grid" id="grid"><div class="loading">Đang tải icon…</div></div>
@@ -138,7 +141,7 @@ details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:1
   <div class="prev" id="dprev"><i class="hgicon-sharp-cursor-pointer-01-stroke"></i></div>
   <div class="meta"><strong id="dname">Chọn một icon</strong><span id="dsub">Bấm vào icon bất kỳ để chép và xem chi tiết</span></div>
   <div class="btns" id="btns">
-    <button data-k="name">Chép tên</button><button data-k="class">Chép class</button><button data-k="html">Chép &lt;i&gt;</button><button data-k="uni">Unicode</button><button data-k="css">CSS content</button>
+    <button data-k="name">Chép tên</button><button data-k="class">Chép class</button><button data-k="html">Chép &lt;i&gt;</button><button data-k="chr">Chép ký tự</button><button data-k="ent">Chép ký tự HTML</button><button data-k="uni">Unicode</button><button data-k="css">CSS content</button>
   </div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -159,7 +162,7 @@ const save=()=>{try{localStorage.setItem('hgicon-lib',JSON.stringify({set:st.set
 
 const out=(ic,k)=>{
   const cls=PRE+ic.n,hex=ic.u.toString(16).toUpperCase();
-  return {name:ic.n,class:cls,html:`<i class="${cls}"></i>`,uni:'U+'+hex,css:`content: "\\${hex}";`}[k];
+  return {name:ic.n,class:cls,html:`<i class="${cls}"></i>`,uni:'U+'+hex,ent:`&#x${hex};`,chr:String.fromCodePoint(ic.u),css:`content: "\\${hex}";`}[k];
 };
 const hl=(t,q)=>{
   if(!q)return esc(t);const j=t.indexOf(q);
@@ -205,7 +208,7 @@ const dock=()=>{
   const ic=ICONS[st.sel];if(!ic)return;
   $('dprev').innerHTML=`<i class="${esc(PRE+ic.n)}"></i>`;
   $('dname').textContent=`<i class="${PRE+ic.n}"></i>`;
-  $('dsub').textContent='Bộ '+st.set+' · '+ic.c.map(c=>VI[CATS[c]]||CATS[c]).join(', ')+' · U+'+ic.u.toString(16).toUpperCase();
+  $('dsub').textContent='Bộ '+st.set+' · '+ic.c.map(c=>VI[CATS[c]]||CATS[c]).join(', ')+' · U+'+ic.u.toString(16).toUpperCase()+' · &#x'+ic.u.toString(16).toUpperCase()+';';
 };
 
 let tt;
@@ -218,7 +221,7 @@ const copy=async txt=>{
 };
 const doCopy=async(txt,el)=>{
   const ok=await copy(txt);
-  toast(ok?'Đã chép: '+txt:'Không chép được – hãy bôi đen và chép ở thanh dưới');
+  toast(ok?'Đã chép: '+(/^[\u{F0000}-\u{FFFFD}]$/u.test(txt)?'ký tự icon (dán vào nơi dùng font '+PRE.slice(0,-1)+')':txt):'Không chép được – hãy bôi đen và chép ở thanh dưới');
   if(ok&&el){el.classList.add('done');setTimeout(()=>el.classList.remove('done'),700)}
 };
 
@@ -239,7 +242,7 @@ $('btns').addEventListener('click',e=>{
   const ic=ICONS[st.sel];if(!ic){toast('Hãy chọn một icon trước');return}
   doCopy(out(ic,b.dataset.k));
 });
-for(const id of ['u1','u2']){
+for(const id of ['u1','u2','u3']){
   const p=$(id),b=document.createElement('button');b.textContent='Chép';
   b.addEventListener('click',()=>doCopy(p.firstChild.textContent.trim()));p.appendChild(b);
 }

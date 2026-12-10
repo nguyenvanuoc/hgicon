@@ -1,6 +1,6 @@
-/* hgicon-standard – icon font, 8994 icons. Dùng: <i class="hgicon-standard-home-01-stroke"></i> */
+/* hgicon-standard – icon font, 8994 icons. Dùng: <i class="hgicon-standard-home-01-stroke"></i> hoặc <span class="hgicon-standard">&#xF0000;</span> */
 @font-face{font-family:'hgicon-standard';src:url('fonts/hgicon-standard.woff2') format('woff2'),url('fonts/hgicon-standard.woff') format('woff'),url('fonts/hgicon-standard.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:block}
-[class^='hgicon-standard-'],[class*=' hgicon-standard-']{font-family:'hgicon-standard'!important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;display:inline-block;vertical-align:-.125em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.hgicon-standard,[class^='hgicon-standard-'],[class*=' hgicon-standard-']{font-family:'hgicon-standard'!important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;display:inline-block;vertical-align:-.125em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .hgicon-standard-1st-bracket-circle-solid:before{content:'\F0000'}
 .hgicon-standard-1st-bracket-circle-stroke:before{content:'\F0001'}
 .hgicon-standard-1st-bracket-solid:before{content:'\F0002'}
