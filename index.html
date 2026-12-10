@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hgicon – Thư viện icon</title>
+<meta name="claude:search" content="Trang thư viện icon font hgicon gồm hai bộ sharp và standard, mỗi bộ chín nghìn icon, danh mục bên trái và lưới icon nhỏ bên phải. Người xem chuyển bộ, tìm theo tên hoặc danh mục, lọc kiểu stroke hay solid, bấm icon để chép tên, class, thẻ i hoặc mã unicode. Giống trang duyệt của các bộ icon font như Font Awesome hay Hugeicons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hgicon-sharp.css">
+<link rel="stylesheet" href="hgicon-standard.css">
+<style>
+/* VOICE: gọn, chính xác, như công cụ của dev
+   IDEA: tờ mẫu (specimen sheet) của một bộ icon font
+   PICTURE: lưới icon nhỏ đều tăm tắp, bấm là chép
+   COLOUR+TYPE: nền trắng, mực than, nhấn xanh cobalt; Be Vietnam Pro + JetBrains Mono cho mã
+   LAYOUT: thanh danh mục dính bên trái, lưới bên phải, thanh chi tiết dính đáy */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#111214);--card:light-dark(#fff,#1a1b1f);--ink:light-dark(#17181c,#ecedf0);--mute:light-dark(#6a6d75,#9a9da6);--line:light-dark(#e7e7ea,#2a2c31);--acc:light-dark(#2448d8,#8aa2ff);--soft:light-dark(#eef1fd,#1d2340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input{font:inherit;color:inherit}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;white-space:nowrap}
+.logo span{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:18px}
+.search{flex:1 1 260px;max-width:480px;position:relative}
+.search input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 40px;font-size:16px}
+.search input:focus{border-color:var(--acc);outline:none}
+.search>i{position:absolute;left:12px;top:12px;font-size:20px;color:var(--mute)}
+.clear{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;border-radius:8px;background:transparent;cursor:pointer;color:var(--mute);font-size:20px;display:none}
+.clear.on{display:block}.clear:hover{background:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-left:auto;font-size:14px;color:var(--mute)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;height:40px;padding:0 11px;cursor:pointer;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--card)}
+@media(max-width:600px){.search{flex-basis:100%;max-width:none}.opts{margin-left:0}}
+</style>
+<header class="top">
+  <div class="logo"><span><i class="hgicon-sharp-dashboard-square-01-solid"></i></span>hgicon</div>
+  <div class="seg" id="set" role="group" aria-label="Bộ icon"><button data-v="sharp">Sharp</button><button data-v="standard">Standard</button></div>
+  <div class="search">
+    <i class="hgicon-sharp-search-01-stroke"></i>
+    <input id="q" type="search" placeholder="Tìm icon: home, arrow, mũi tên…  ( / )" aria-label="Tìm icon" autocomplete="off">
+    <button class="clear" id="clr" aria-label="Xóa tìm kiếm">×</button>
+  </div>
+  <div class="opts">
+    <div class="seg" id="sty" role="group" aria-label="Kiểu icon"><button data-v="stroke">Stroke</button><button data-v="solid">Solid</button><button data-v="all">Cả hai</button></div>
+    <span>Bấm để chép</span>
+    <div class="seg" id="mode" role="group" aria-label="Kiểu sao chép"><button data-v="name">Tên</button><button data-v="class">Class</button><button data-v="html">&lt;i&gt;</button><button data-v="uni">Unicode</button></div>
+    <div class="seg" id="size" role="group" aria-label="Cỡ icon"><button data-v="16">16</button><button data-v="20">20</button><button data-v="24">24</button></div>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(18px,3vw,36px);max-width:1440px;margin:0 auto;padding:20px max(3vw,16px) 40px}
+.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 190px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.side h2{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px 10px}
+.cats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.cat{width:100%;display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;text-align:left;font-size:14.5px}
+.cat:hover{background:var(--soft)}
+.cat .n{margin-left:auto;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cat[aria-pressed=true]{background:var(--soft);color:var(--acc);font-weight:600}
+.cat[aria-pressed=true] .n{color:var(--acc)}
+.cat:disabled{opacity:.4;cursor:default}
+@media(max-width:760px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding-top:12px}
+  .side{position:static;max-height:none;overflow:visible}.side h2{display:none}
+  .cats{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .cats li{flex:none}
+  .cat{width:auto;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+}
+</style>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.head h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
+.head p{margin:0;color:var(--mute);font-size:14px}
+details.use{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:14px}
+details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:15px}
+.use-in{padding:0 14px 14px;font-size:14px;color:var(--mute)}
+.use-in pre{position:relative;margin:8px 0 12px;padding:12px 14px;padding-right:80px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:13px/1.6 "JetBrains Mono",monospace;overflow-x:auto}
+.use-in pre button{position:absolute;top:6px;right:6px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.ico{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:92px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;transition:border-color .12s,background .12s}
+.ico:hover{border-color:var(--acc);background:var(--soft)}
+.ico[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.ico i{font-size:var(--sz,20px);color:var(--ink)}
+.ico b{font:400 12px/1.2 "JetBrains Mono",monospace;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico mark{background:light-dark(#fff0a6,#5a4a14);color:inherit;border-radius:2px}
+.ico.done::after{content:"Đã chép";position:absolute;inset:0;display:grid;place-items:center;border-radius:9px;background:var(--acc);color:var(--card);font-size:13px;font-weight:600}
+.more{grid-column:1/-1;height:1px}
+.empty,.loading{grid-column:1/-1;text-align:center;padding:56px 20px;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+.empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+.empty button{margin-top:12px;height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:var(--card);font-weight:600;cursor:pointer}
+</style>
+<div class="wrap">
+  <aside class="side"><h2>Danh mục</h2><ul class="cats" id="cats"></ul></aside>
+  <main>
+    <div class="head"><h1 id="title">Tất cả icon</h1><p id="count">Đang tải danh sách icon…</p></div>
+    <details class="use">
+      <summary>Cách dùng trên web của bạn</summary>
+      <div class="use-in">
+        1. Chép thư mục <code>fonts/</code> và file CSS của bộ cần dùng lên host, rồi nhúng vào <code>&lt;head&gt;</code> (dùng cả hai bộ thì nhúng cả hai):
+        <pre id="u1">&lt;link rel="stylesheet" href="/duong-dan/hgicon-sharp.css"&gt;
+&lt;link rel="stylesheet" href="/duong-dan/hgicon-standard.css"&gt;</pre>
+        2. Đặt icon ở bất cứ đâu. Cỡ theo <code>font-size</code>, màu theo <code>color</code>:
+        <pre id="u2">&lt;i class="hgicon-sharp-home-01-stroke"&gt;&lt;/i&gt;
+&lt;i class="hgicon-standard-home-01-solid" style="font-size:32px;color:#2448d8"&gt;&lt;/i&gt;</pre>
+      </div>
+    </details>
+    <div class="grid" id="grid"><div class="loading">Đang tải icon…</div></div>
+  </main>
+</div>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.4);padding:10px max(3vw,16px)}
+.dock-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.prev{width:52px;height:52px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--acc);font-size:28px}
+.meta{flex:1 1 240px}
+.meta strong{display:block;font-size:15px;font-family:"JetBrains Mono",monospace;font-weight:500;overflow-wrap:anywhere}
+.meta span{font-size:13px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button{height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;white-space:nowrap}
+.btns button:hover{border-color:var(--acc);color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;pointer-events:none;transition:.2s;z-index:7;max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){body{padding-bottom:160px}.toast{bottom:160px}}
+</style>
+<div class="dock"><div class="dock-in">
+  <div class="prev" id="dprev"><i class="hgicon-sharp-cursor-pointer-01-stroke"></i></div>
+  <div class="meta"><strong id="dname">Chọn một icon</strong><span id="dsub">Bấm vào icon bất kỳ để chép và xem chi tiết</span></div>
+  <div class="btns" id="btns">
+    <button data-k="name">Chép tên</button><button data-k="class">Chép class</button><button data-k="html">Chép &lt;i&gt;</button><button data-k="uni">Unicode</button><button data-k="css">CSS content</button>
+  </div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+let PRE='hgicon-sharp-';
+const VI={'AI':'AI','Add + Remove':'Thêm & bớt','Alert':'Cảnh báo','Animation':'Hoạt ảnh','Arrows':'Mũi tên','Award':'Giải thưởng','Bookmark':'Đánh dấu','Buildings':'Tòa nhà','Business':'Kinh doanh','Check':'Đánh dấu chọn','Clothing':'Quần áo','Communications':'Giao tiếp','Crypto':'Tiền mã hóa','Dashboard':'Bảng điều khiển','Date + Time':'Ngày & giờ','Devices':'Thiết bị','Download + Upload':'Tải xuống & lên','E-Commerce':'Thương mại điện tử','Editing':'Chỉnh sửa','Education':'Giáo dục','Emojis':'Biểu cảm','Energy':'Năng lượng','Files Folders':'Tệp & thư mục','Filter + Sorting':'Lọc & sắp xếp','Foods':'Đồ ăn','Furnitures':'Nội thất','Games':'Trò chơi','Git':'Git','Gym':'Thể hình','Hands':'Bàn tay','Hierarchy':'Phân cấp','Home':'Nhà','Image + Camera':'Ảnh & máy ảnh','Islamic':'Hồi giáo','Kitchen':'Nhà bếp','Layout':'Bố cục','Legal':'Pháp lý','Link + Unlink':'Liên kết','Login + Logout':'Đăng nhập & xuất','Logistics':'Vận chuyển','Logos':'Logo','Maps':'Bản đồ','Mathematics':'Toán học','Media':'Đa phương tiện','Medical':'Y tế','Menu':'Menu','Mouse':'Chuột','Notes + Tasks':'Ghi chú & việc','Presentation':'Thuyết trình','Programming':'Lập trình','Science + Technology':'Khoa học & công nghệ','Search':'Tìm kiếm','Security':'Bảo mật','Settings':'Cài đặt','Shapes':'Hình khối','Space':'Vũ trụ','Users':'Người dùng','Weather':'Thời tiết','Wifi':'Wifi & mạng'};
+
+const $=id=>document.getElementById(id);
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+let CATS=[],ICONS=[],ORDER=[];
+const st={set:'sharp',cat:-1,q:'',sty:'stroke',mode:'html',size:20,sel:null,list:[],shown:0};
+try{const s=JSON.parse(localStorage.getItem('hgicon-lib')||'{}');for(const k of ['set','sty','mode','size'])if(s[k]!=null)st[k]=s[k]}catch(e){}
+const save=()=>{try{localStorage.setItem('hgicon-lib',JSON.stringify({set:st.set,sty:st.sty,mode:st.mode,size:st.size}))}catch(e){}};
+
+const out=(ic,k)=>{
+  const cls=PRE+ic.n,hex=ic.u.toString(16).toUpperCase();
+  return {name:ic.n,class:cls,html:`<i class="${cls}"></i>`,uni:'U+'+hex,css:`content: "\\${hex}";`}[k];
+};
+const hl=(t,q)=>{
+  if(!q)return esc(t);const j=t.indexOf(q);
+  return j<0?esc(t):esc(t.slice(0,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>'+esc(t.slice(j+q.length));
+};
+const segs=()=>{
+  for(const [id,v] of [['set',st.set],['sty',st.sty],['mode',st.mode],['size',String(st.size)]])
+    for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
+  $('grid').style.setProperty('--sz',st.size+'px');
+};
+const match=(ic,q)=>(st.sty==='all'||ic.s===st.sty)&&(!q||ic.key.includes(q));
+
+const renderCats=q=>{
+  const cnt=new Array(CATS.length).fill(0);let all=0;
+  for(const ic of ICONS)if(match(ic,q)){all++;for(const c of ic.c)cnt[c]++}
+  $('cats').innerHTML=`<li><button class="cat" data-c="-1" aria-pressed="${st.cat===-1}">Tất cả<span class="n">${all.toLocaleString('vi-VN')}</span></button></li>`+
+    CATS.map((c,i)=>`<li><button class="cat" data-c="${i}" aria-pressed="${st.cat===i}" title="${esc(c)}"${cnt[i]||st.cat===i?'':' disabled'}>${esc(VI[c]||c)}<span class="n">${cnt[i]}</span></button></li>`).join('');
+};
+
+const tile=ic=>`<button class="ico" data-i="${ic.i}" title="${esc(PRE+ic.n)}" aria-current="${st.sel===ic.i}"><i class="${esc(PRE+ic.n)}"></i><b>${hl(ic.n,st.qf)}</b></button>`;
+const BATCH=300;
+const more=()=>{
+  const next=st.list.slice(st.shown,st.shown+BATCH);st.shown+=next.length;
+  const s=$('grid').querySelector('.more');if(s)s.remove();
+  $('grid').insertAdjacentHTML('beforeend',next.map(tile).join('')+(st.shown<st.list.length?'<div class="more"></div>':''));
+  const m=$('grid').querySelector('.more');if(m)io.observe(m);
+};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);more()}},{rootMargin:'600px'});
+
+const render=()=>{
+  const q=fold(st.q.trim());st.qf=q;
+  st.list=ORDER.filter(ic=>(st.cat<0||ic.c.includes(st.cat))&&match(ic,q));
+  $('title').textContent=st.cat<0?'Tất cả icon':(VI[CATS[st.cat]]||CATS[st.cat]);
+  $('count').textContent=st.list.length.toLocaleString('vi-VN')+' icon'+(st.sty==='all'?'':' · '+st.sty)+(q?` · khớp “${st.q.trim()}”`:'');
+  st.shown=0;io.disconnect();
+  if(st.list.length){$('grid').innerHTML='';more()}
+  else $('grid').innerHTML=`<div class="empty"><b>Không tìm thấy icon</b>Thử từ khóa tiếng Anh khác, hoặc chọn “Cả hai” kiểu.<br><button id="reset">Xóa bộ lọc</button></div>`;
+  renderCats(q);segs();
+  $('clr').classList.toggle('on',!!st.q);
+};
+
+const dock=()=>{
+  const ic=ICONS[st.sel];if(!ic)return;
+  $('dprev').innerHTML=`<i class="${esc(PRE+ic.n)}"></i>`;
+  $('dname').textContent=`<i class="${PRE+ic.n}"></i>`;
+  $('dsub').textContent='Bộ '+st.set+' · '+ic.c.map(c=>VI[CATS[c]]||CATS[c]).join(', ')+' · U+'+ic.u.toString(16).toUpperCase();
+};
+
+let tt;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)};
+const copy=async txt=>{
+  try{await navigator.clipboard.writeText(txt);return true}catch(e){
+    const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(err){}a.remove();return ok;
+  }
+};
+const doCopy=async(txt,el)=>{
+  const ok=await copy(txt);
+  toast(ok?'Đã chép: '+txt:'Không chép được – hãy bôi đen và chép ở thanh dưới');
+  if(ok&&el){el.classList.add('done');setTimeout(()=>el.classList.remove('done'),700)}
+};
+
+$('grid').addEventListener('click',e=>{
+  if(e.target.id==='reset'){$('q').value='';st.q='';st.cat=-1;render();return}
+  const b=e.target.closest('.ico');if(!b)return;
+  st.sel=+b.dataset.i;
+  for(const x of $('grid').querySelectorAll('.ico[aria-current=true]'))x.setAttribute('aria-current',false);
+  b.setAttribute('aria-current',true);
+  dock();doCopy(out(ICONS[st.sel],st.mode),b);
+});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;st.cat=+b.dataset.c;render();scrollTo({top:0})});
+$('sty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sty=b.dataset.v;save();render()});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.v;save();segs()});
+$('size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.size=+b.dataset.v;save();segs()});
+$('btns').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const ic=ICONS[st.sel];if(!ic){toast('Hãy chọn một icon trước');return}
+  doCopy(out(ic,b.dataset.k));
+});
+for(const id of ['u1','u2']){
+  const p=$(id),b=document.createElement('button');b.textContent='Chép';
+  b.addEventListener('click',()=>doCopy(p.firstChild.textContent.trim()));p.appendChild(b);
+}
+let t;$('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value;render()},120)});
+$('clr').addEventListener('click',()=>{$('q').value='';st.q='';render();$('q').focus()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('q').focus()}
+  if(e.key==='Escape'&&document.activeElement===$('q')){$('q').value='';st.q='';render()}
+});
+segs();
+
+const DATA={};
+const load=set=>{
+  PRE='hgicon-'+set+'-';st.sel=null;
+  $('dprev').innerHTML='<i class="hgicon-sharp-cursor-pointer-01-stroke"></i>';$('dname').textContent='Chọn một icon';$('dsub').textContent='Bấm vào icon bất kỳ để chép và xem chi tiết';
+  const use=d=>{CATS=d.cats;ICONS=d.ICONS;ORDER=d.ORDER;if(st.cat>=CATS.length)st.cat=-1;render()};
+  if(DATA[set])return use(DATA[set]);
+  $('grid').innerHTML='<div class="loading">Đang tải bộ '+set+'…</div>';$('count').textContent='';
+  fetch('icons-'+set+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+    const ic=d.icons.map(([n,c],i)=>({i,n,c,s:n.endsWith('-solid')?'solid':'stroke',u:0xF0000+i,key:fold(n+' '+n.replace(/-/g,' ')+' '+c.map(x=>d.cats[x]+' '+(VI[d.cats[x]]||'')).join(' '))}));
+    DATA[set]={cats:d.cats,ICONS:ic,ORDER:[...ic].sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:0)};
+    if(st.set===set)use(DATA[set]);
+  }).catch(()=>{$('grid').innerHTML='<div class="empty"><b>Không tải được danh sách icon</b>Kiểm tra file icons-'+set+'.json nằm cạnh trang này.</div>'});
+};
+$('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===st.set)return;st.set=b.dataset.v;save();segs();load(st.set)});
+load(st.set);
+}
+</script>
+</body>
+</html>
