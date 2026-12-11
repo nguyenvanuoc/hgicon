@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hgicon – Thư viện icon</title>
-<meta name="claude:search" content="Trang thư viện icon font hgicon gồm hai bộ sharp và standard, mỗi bộ chín nghìn icon, danh mục bên trái và lưới icon nhỏ bên phải. Người xem chuyển bộ, tìm theo tên hoặc danh mục, lọc kiểu stroke hay solid, bấm icon để chép tên, class, thẻ i, ký tự HTML hoặc mã unicode. Giống trang duyệt của các bộ icon font như Font Awesome hay Hugeicons.">
+<meta name="claude:search" content="Trang thư viện icon font hgicon gồm hai bộ sharp và standard, mỗi bộ chín nghìn icon, danh mục bên trái và lưới icon nhỏ bên phải. Người xem chuyển bộ, tìm theo tên hoặc danh mục, lọc kiểu stroke hay solid, bấm icon để chép tên, class, thẻ i, mã component React, Vue, Angular, ký tự HTML hoặc mã unicode. Giống trang duyệt của các bộ icon font như Font Awesome hay Hugeicons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hgicon-sharp.css">
@@ -53,8 +53,6 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
   </div>
   <div class="opts">
     <div class="seg" id="sty" role="group" aria-label="Kiểu icon"><button data-v="stroke">Stroke</button><button data-v="solid">Solid</button><button data-v="all">Cả hai</button></div>
-    <span>Bấm để chép</span>
-    <div class="seg" id="mode" role="group" aria-label="Kiểu sao chép"><button data-v="name">Tên</button><button data-v="class">Class</button><button data-v="html">&lt;i&gt;</button><button data-v="chr">Ký tự</button><button data-v="ent">Ký tự HTML</button><button data-v="uni">Unicode</button></div>
     <div class="seg" id="size" role="group" aria-label="Cỡ icon"><button data-v="16">16</button><button data-v="20">20</button><button data-v="24">24</button></div>
   </div>
 </header>
@@ -106,7 +104,7 @@ details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:1
   <main>
     <div class="head"><h1 id="title">Tất cả icon</h1><p id="count">Đang tải danh sách icon…</p></div>
     <details class="use">
-      <summary>Cách dùng trên web của bạn</summary>
+      <summary>Cách dùng: HTML, React, Vue, Angular</summary>
       <div class="use-in">
         1. Chép thư mục <code>fonts/</code> và file CSS của bộ cần dùng lên host, rồi nhúng vào <code>&lt;head&gt;</code> (dùng cả hai bộ thì nhúng cả hai):
         <pre id="u1">&lt;link rel="stylesheet" href="/duong-dan/hgicon-sharp.css"&gt;
@@ -116,7 +114,18 @@ details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:1
 &lt;i class="hgicon-standard-home-01-solid" style="font-size:32px;color:#2448d8"&gt;&lt;/i&gt;</pre>
         3. Hoặc dùng ký tự HTML, đặt trong thẻ có lớp <code>hgicon-sharp</code> hay <code>hgicon-standard</code> (đúng bộ chứa icon):
         <pre id="u3">&lt;span class="hgicon-sharp"&gt;&amp;#xF0000;&lt;/span&gt;</pre>
-        4. Ngoài web (Figma, Word, Illustrator…): cài file <code>fonts/hgicon-sharp.ttf</code> hoặc <code>hgicon-standard.ttf</code> vào máy, chọn kiểu chép <b>Ký tự</b> rồi dán vào ô chữ đang dùng font đó.
+        4. Dùng trong React, Vue hoặc Angular: cài gói trong file tải về (có hướng dẫn chi tiết trong README), chọn dạng <b>React</b>, <b>Vue</b> hoặc <b>Angular</b> rồi bấm icon để chép:
+        <pre id="u4">npm i ./hgicon-1.0.0.tgz                           # React, Vue
+npm i ./hgicon-1.0.0.tgz ./hgicon-angular-1.0.0.tgz  # Angular
+
+import 'hgicon/css/hgicon-sharp.css'
+import { HgIcon } from 'hgicon/react'   // hoặc 'hgicon/vue'
+&lt;HgIcon name="home-01-stroke" size={24} /&gt;
+&lt;HgIcon variant="standard" name="home-01-solid" /&gt;
+
+import { HgIconComponent } from 'hgicon-angular'
+&lt;hg-icon name="home-01-stroke" [size]="24"&gt;&lt;/hg-icon&gt;</pre>
+        5. Ngoài web (Figma, Word, Illustrator…): cài file <code>fonts/hgicon-sharp.ttf</code> hoặc <code>hgicon-standard.ttf</code> vào máy, chọn kiểu chép <b>Ký tự</b> rồi dán vào ô chữ đang dùng font đó.
       </div>
     </details>
     <div class="grid" id="grid"><div class="loading">Đang tải icon…</div></div>
@@ -130,9 +139,9 @@ details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:1
 .meta{flex:1 1 240px}
 .meta strong{display:block;font-size:15px;font-family:"JetBrains Mono",monospace;font-weight:500;overflow-wrap:anywhere}
 .meta span{font-size:13px;color:var(--mute)}
-.btns{display:flex;flex-wrap:wrap;gap:6px}
-.btns button{height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;white-space:nowrap}
-.btns button:hover{border-color:var(--acc);color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.btns select{height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink)}
+.btns button{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--acc);color:var(--card);cursor:pointer;font-size:15px;font-weight:600;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;pointer-events:none;transition:.2s;z-index:7;max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){body{padding-bottom:160px}.toast{bottom:160px}}
@@ -140,8 +149,8 @@ details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:1
 <div class="dock"><div class="dock-in">
   <div class="prev" id="dprev"><i class="hgicon-sharp-cursor-pointer-01-stroke"></i></div>
   <div class="meta"><strong id="dname">Chọn một icon</strong><span id="dsub">Bấm vào icon bất kỳ để chép và xem chi tiết</span></div>
-  <div class="btns" id="btns">
-    <button data-k="name">Chép tên</button><button data-k="class">Chép class</button><button data-k="html">Chép &lt;i&gt;</button><button data-k="chr">Chép ký tự</button><button data-k="ent">Chép ký tự HTML</button><button data-k="uni">Unicode</button><button data-k="css">CSS content</button>
+  <div class="btns">
+    <label for="mode">Bấm icon để chép dạng</label><select id="mode"><option value="name">Tên</option><option value="class">Class</option><option value="html">&lt;i&gt; HTML</option><option value="react">React</option><option value="vue">Vue</option><option value="ng">Angular</option><option value="chr">Ký tự</option><option value="ent">Ký tự HTML</option><option value="uni">Unicode</option><option value="css">CSS content</option></select><button id="dcopy">Chép</button>
   </div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -161,15 +170,16 @@ try{const s=JSON.parse(localStorage.getItem('hgicon-lib')||'{}');for(const k of 
 const save=()=>{try{localStorage.setItem('hgicon-lib',JSON.stringify({set:st.set,sty:st.sty,mode:st.mode,size:st.size}))}catch(e){}};
 
 const out=(ic,k)=>{
-  const cls=PRE+ic.n,hex=ic.u.toString(16).toUpperCase();
-  return {name:ic.n,class:cls,html:`<i class="${cls}"></i>`,uni:'U+'+hex,ent:`&#x${hex};`,chr:String.fromCodePoint(ic.u),css:`content: "\\${hex}";`}[k];
+  const cls=PRE+ic.n,hex=ic.u.toString(16).toUpperCase(),V=st.set==='standard'?' variant="standard"':'';
+  return {name:ic.n,class:cls,html:`<i class="${cls}"></i>`,uni:'U+'+hex,ent:`&#x${hex};`,chr:String.fromCodePoint(ic.u),css:`content: "\\${hex}";`,react:`<HgIcon${V} name="${ic.n}" />`,vue:`<HgIcon${V} name="${ic.n}" />`,ng:`<hg-icon${V} name="${ic.n}"></hg-icon>`}[k];
 };
 const hl=(t,q)=>{
   if(!q)return esc(t);const j=t.indexOf(q);
   return j<0?esc(t):esc(t.slice(0,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>'+esc(t.slice(j+q.length));
 };
 const segs=()=>{
-  for(const [id,v] of [['set',st.set],['sty',st.sty],['mode',st.mode],['size',String(st.size)]])
+  $('mode').value=st.mode;
+  for(const [id,v] of [['set',st.set],['sty',st.sty],['size',String(st.size)]])
     for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
   $('grid').style.setProperty('--sz',st.size+'px');
 };
@@ -207,7 +217,7 @@ const render=()=>{
 const dock=()=>{
   const ic=ICONS[st.sel];if(!ic)return;
   $('dprev').innerHTML=`<i class="${esc(PRE+ic.n)}"></i>`;
-  $('dname').textContent=`<i class="${PRE+ic.n}"></i>`;
+  $('dname').textContent=st.mode==='chr'?ic.n+'  (ký tự icon)':out(ic,st.mode);
   $('dsub').textContent='Bộ '+st.set+' · '+ic.c.map(c=>VI[CATS[c]]||CATS[c]).join(', ')+' · U+'+ic.u.toString(16).toUpperCase()+' · &#x'+ic.u.toString(16).toUpperCase()+';';
 };
 
@@ -235,14 +245,14 @@ $('grid').addEventListener('click',e=>{
 });
 $('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;st.cat=+b.dataset.c;render();scrollTo({top:0})});
 $('sty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sty=b.dataset.v;save();render()});
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.v;save();segs()});
+$('mode').addEventListener('change',e=>{st.mode=e.target.value;save();dock()});
 $('size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.size=+b.dataset.v;save();segs()});
-$('btns').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const ic=ICONS[st.sel];if(!ic){toast('Hãy chọn một icon trước');return}
-  doCopy(out(ic,b.dataset.k));
+$('dcopy').addEventListener('click',()=>{
+  const ic=ICONS[st.sel];
+  if(!ic){toast('Hãy chọn một icon trước');return}
+  doCopy(out(ic,st.mode));
 });
-for(const id of ['u1','u2','u3']){
+for(const id of ['u1','u2','u3','u4']){
   const p=$(id),b=document.createElement('button');b.textContent='Chép';
   b.addEventListener('click',()=>doCopy(p.firstChild.textContent.trim()));p.appendChild(b);
 }
