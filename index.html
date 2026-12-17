@@ -115,14 +115,14 @@ details.use summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:1
         3. Hoặc dùng ký tự HTML, đặt trong thẻ có lớp <code>hgicon-sharp</code> hay <code>hgicon-standard</code> (đúng bộ chứa icon):
         <pre id="u3">&lt;span class="hgicon-sharp"&gt;&amp;#xF0000;&lt;/span&gt;</pre>
         4. Dùng trong React, Vue hoặc Angular: cài gói trong file tải về (có hướng dẫn chi tiết trong README), chọn dạng <b>React</b>, <b>Vue</b> hoặc <b>Angular</b> rồi bấm icon để chép:
-        <pre id="u4">npm i ./hgicon-1.0.0.tgz                           # React, Vue
-npm i ./hgicon-1.0.0.tgz ./hgicon-angular-1.0.0.tgz  # Angular
+        <pre id="u4">npm i hgicon                          # React, Vue
+npm i hgicon hgicon-angular           # Angular
 
 import 'hgicon/css/hgicon-sharp.css'
 import { HgIcon } from 'hgicon/react'   // hoặc 'hgicon/vue'
 &lt;HgIcon name="home-01-stroke" size={24} /&gt;
 &lt;HgIcon variant="standard" name="home-01-solid" /&gt;
-
+# Angular
 import { HgIconComponent } from 'hgicon-angular'
 &lt;hg-icon name="home-01-stroke" [size]="24"&gt;&lt;/hg-icon&gt;</pre>
         5. Ngoài web (Figma, Word, Illustrator…): cài file <code>fonts/hgicon-sharp.ttf</code> hoặc <code>hgicon-standard.ttf</code> vào máy, chọn kiểu chép <b>Ký tự</b> rồi dán vào ô chữ đang dùng font đó.
